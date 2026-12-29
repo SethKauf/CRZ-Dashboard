@@ -283,18 +283,6 @@ selected_region = st.sidebar.selectbox(
     accept_new_options=False
 )
 
-
-# --------------------------
-# Mobile map positioning
-# --------------------------
-
-is_mobile = st.sidebar.checkbox(
-    "Mobile View",
-    value=False,
-    help="Adjust map position for smaller screens."
-)
-
-
 # ============================================================
 # FILTER CURRENT FORECAST
 # ============================================================
@@ -411,19 +399,10 @@ with forecast_tab:
     }
 
 
-    if is_mobile:
-
-        center_coords = [
-            40.7350,
-            -73.9850
-        ]
-
-    else:
-
-        center_coords = [
-            40.7350,
-            -74.0000
-        ]
+    center_coords = [
+        40.7350,
+        -74.0000
+    ]
 
 
     m = folium.Map(
@@ -528,7 +507,7 @@ with forecast_tab:
 
     st_folium(
         m,
-        width=1200,
+        use_container_width=True,
         height=600,
         returned_objects=[]
     )
